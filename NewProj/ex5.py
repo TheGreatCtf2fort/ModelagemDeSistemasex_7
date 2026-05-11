@@ -1,0 +1,29 @@
+## Bloater, class grande. Viola o principio de SRP.
+
+class Produto:
+    def __init__(self, nome, preco, id_produto):
+        self.nome = nome
+        self.preco = preco
+        self.id_produto = id_produto
+
+    def calcular_preco_com_imposto(self):
+        return self.preco * 1.15
+
+
+class ProdutoRepository:
+    def salvar(self, produto):
+        print(
+            f"INSERT INTO produtos (id, nome, preco) "
+            f"VALUES ('{produto.id_produto}', '{produto.nome}', '{produto.preco}');"
+        )
+
+
+class ProdutoXML:
+    def exportar(self, produto):
+        return (
+            f"<produto>"
+            f"<id>{produto.id_produto}</id>"
+            f"<nome>{produto.nome}</nome>"
+            f"<preco>{produto.preco}</preco>"
+            f"</produto>"
+        )
